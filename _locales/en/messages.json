@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "Arya Voice: Persian Voice Typing"
+  },
+  "description": {
+    "message": "Press Alt+L on any website and speak: Persian (Farsi) text is typed live, with half-spaces and spoken punctuation."
+  },
+  "command": {
+    "message": "Start or stop Persian voice typing"
+  }
+}

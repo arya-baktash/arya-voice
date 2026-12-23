@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>آریا وویس</title>
+  <style>
+    :root {
+      --bg: #f6f6fb; --card: #ffffff; --line: #e7e7f0; --text: #18181b; --muted: #6b6b7b;
+      --soft: #f1f0fb; --violet: #7c3aed; --rec: #e11d48; --ok: #059669; --warn: #b45309;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0e0e16; --card: #171723; --line: #262636; --text: #f4f4f5; --muted: #9a9aab; --soft: #1f1f2e; --warn: #fbbf24; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 320px; background: var(--bg); color: var(--text);
+      font: 13px/1.55 Vazirmatn, "Segoe UI", Tahoma, system-ui, sans-serif; }
+    [hidden] { display: none !important; }
+
+    header { display: flex; align-items: center; gap: 12px; padding: 14px 14px 10px; }
+    .logo { width: 38px; height: 38px; flex: none; border-radius: 11px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--violet), #4f46e5 55%, #06b6d4); }
+    .logo svg { width: 22px; height: 22px; }
+    .brand { flex: 1; min-width: 0; }
+    .brand b { display: block; font-size: 15px; }
+    .brand span { color: var(--muted); font-size: 12px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      background: var(--soft); color: var(--muted); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+    .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+    .chip.rec { color: var(--rec); } .chip.rec i { background: var(--rec); }
+    .chip.off i { background: var(--warn); }
+
+    main { display: flex; flex-direction: column; gap: 8px; padding: 0 14px 12px; }
+    .cta { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 11px 14px;
+      border: 0; border-radius: 12px; cursor: pointer; color: #fff; font: inherit; font-weight: 700; font-size: 14px;
+      background: linear-gradient(135deg, var(--violet), #4f46e5 60%, #0891b2); }
+    .cta.active { background: linear-gradient(135deg, #f43f5e, var(--rec)); }
+    .cta.grant { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .cta kbd { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .25); color: #fff; }
+
+    .micline { color: var(--muted); font-size: 11.5px; text-align: center; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; }
+    .restart { width: 100%; padding: 7px 10px; border: 1px dashed var(--line); border-radius: 10px; cursor: pointer;
+      background: transparent; color: var(--muted); font: inherit; font-size: 12px; }
+    .restart:hover { color: var(--text); border-style: solid; }
+    .restart:disabled { cursor: default; opacity: .8; }
+    .restart.urgent { border: 0; color: #fff; font-weight: 700; padding: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+    .note { padding: 8px 10px; border-radius: 10px; font-size: 12px; color: var(--warn); background: var(--soft); }
+    .switch { display: flex; align-items: center; gap: 12px; padding: 10px 12px; cursor: pointer;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+    .switch span { flex: 1; font-weight: 700; font-size: 12.5px; }
+    .switch small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+    .switch input { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--violet); }
+    .links { display: flex; gap: 6px; }
+    .links .restart { font-size: 11.5px; padding: 7px 4px; }
+
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--muted); }
+    details[open] summary { margin-bottom: 8px; }
+    .cmds { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 12px; }
+    .cmds span:nth-child(even) { font-weight: 700; text-align: left; direction: ltr; }
+
+    footer { padding: 9px 14px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11.5px; }
+    kbd { font: 600 10.5px/1 "Segoe UI", system-ui, sans-serif; padding: 3px 6px; border-radius: 6px;
+      background: var(--soft); border: 1px solid var(--line); border-bottom-width: 2px; color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M9 20.5h6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </div>
+    <div class="brand">
+      <b>آریا وویس</b>
+      <span>تایپ صوتی فارسی</span>
+    </div>
+    <span id="chip" class="chip"><i></i><span>آماده</span></span>
+  </header>
+
+  <main>
+    <button id="toggle" class="cta"><span id="toggle-text">شروع تایپ صوتی</span><kbd>Alt+L</kbd></button>
+    <button id="grant" class="cta grant" hidden>اجازه‌ی استفاده از میکروفون</button>
+    <div id="mic" class="micline" hidden></div>
+    <div id="note" class="note" role="alert" hidden></div>
+
+    <label class="switch">
+      <span>میکروفون همیشه آماده<small>شروع سریع‌تر، ولی نشانِ میکروفون همیشه روشن است. تا کلید نزنید صدایی فرستاده نمی‌شود.</small></span>
+      <input type="checkbox" id="always">
+    </label>
+
+    <details>
+      <summary>فرمان‌های گفتاری</summary>
+      <div class="cmds">
+        <span>نقطه</span><span>.</span>
+        <span>ویرگول</span><span>،</span>
+        <span>نقطه ویرگول</span><span>؛</span>
+        <span>دو نقطه</span><span>:</span>
+        <span>علامت سوال</span><span>؟</span>
+        <span>علامت تعجب</span><span>!</span>
+        <span>پرانتز باز / بسته</span><span>( )</span>
+        <span>گیومه باز / بسته</span><span>« »</span>
+        <span>خط بعد</span><span>↵</span>
+      </div>
+    </details>
+
+    <button id="restart" class="restart" title="اگر تایپ صوتی گیر کرد، به‌جای خاموش و روشن کردن افزونه">راه‌اندازی دوباره‌ی موتور</button>
+    <div class="links">
+      <button id="help" class="restart">راهنما و حریم خصوصی</button>
+      <button id="trace" class="restart" title="رویدادهای اخیر موتور، بدون متنِ گفته‌شده، برای عیب‌یابی کپی می‌شود">کپی گزارش عیب‌یابی</button>
+    </div>
+  </main>
+
+  <footer><kbd>Esc</kbd> لغو · <kbd>Enter</kbd> ارسال · <kbd>Alt+L</kbd> شروع و پایان</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

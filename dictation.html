@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آریا وویس: راه‌اندازی</title>
+  <link rel="icon" href="icon32.png">
+  <style>
+    :root {
+      --bg: #f6f6fb; --card: #ffffff; --line: #e2e2ee; --text: #18181b; --muted: #5d5d6e; --soft: #f1f0fb;
+      --violet: #6d28d9; --ok: #047857; --bad: #b91c1c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0b0b12; --card: #151520; --line: #2a2a3b; --text: #f4f4f5; --muted: #a5a5b6; --soft: #1d1d2b;
+        --violet: #a78bfa; --ok: #34d399; --bad: #fca5a5; }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+      font: 15px/1.85 Vazirmatn, "Segoe UI", Tahoma, system-ui, sans-serif; padding: 40px 16px; }
+    main { width: min(600px, 100%); margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+    header img { width: 52px; height: 52px; }
+    h1 { margin: 0; font-size: 22px; line-height: 1.4; }
+    header p { margin: 0; color: var(--muted); }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-bottom: 14px; }
+    h2 { margin: 0 0 8px; font-size: 16px; }
+    ul { margin: 0; padding: 0 20px 0 0; }
+    li { margin: 4px 0; }
+    .opt { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0; padding: 12px 14px; border-radius: 12px; background: var(--soft); cursor: pointer; }
+    .opt input { width: 18px; height: 18px; margin: 5px 0 0; flex: none; accent-color: #6d28d9; }
+    .opt small { display: block; color: var(--muted); font-size: 13px; }
+    #grant { width: 100%; border: 0; border-radius: 12px; padding: 13px; cursor: pointer; color: #fff; font: inherit; font-weight: 700;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5 60%, #0e7490); }
+    #grant:hover { filter: brightness(1.08); }
+    button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+    #error { margin: 12px 0 0; color: var(--bad); }
+    textarea { width: 100%; min-height: 110px; resize: vertical; padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--text); font: inherit; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 5px 0; border-top: 1px solid var(--line); }
+    tr:first-child td { border-top: 0; }
+    td:last-child { text-align: left; font-weight: 700; white-space: nowrap; }
+    .plain { border: 0; background: none; padding: 0; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+    kbd { font: 600 12px/1 "Segoe UI", system-ui, sans-serif; padding: 4px 7px; border-radius: 7px; white-space: nowrap;
+      background: var(--soft); border: 1px solid var(--line); border-bottom-width: 2px; }
+    .after, .engine { display: none; }
+    .ready .after { display: block; }
+    .ready .before { display: none; }
+    .done { color: var(--ok); }
+    .engine-host .engine { display: block; }
+    .engine-host .before, .engine-host .privacy { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icon128.png" alt="">
+      <div>
+        <h1>آریا وویس: تایپ صوتی فارسی</h1>
+        <p>در هر سایتی حرف بزنید؛ متن همان لحظه نوشته می‌شود.</p>
+      </div>
+    </header>
+
+    <section class="engine">
+      <h2>این تب را باز بگذارید</h2>
+      این تب سنجاق‌شده موتور گفتار است، چون مرورگر شما اجرای موتور بدون تب را پشتیبانی نکرد.
+    </section>
+
+    <section class="after">
+      <h2 class="done">آماده است. همین‌جا امتحان کنید</h2>
+      <p style="margin:0 0 12px">داخل کادر کلیک کنید، <bdi dir="ltr"><kbd>Alt</kbd> + <kbd>L</kbd></bdi> بزنید و حرف بزنید. برای پایان، دوباره <bdi dir="ltr"><kbd>Alt</kbd> + <kbd>L</kbd></bdi>.</p>
+      <textarea id="try" aria-label="کادر آزمایش تایپ صوتی"></textarea>
+    </section>
+
+    <section class="privacy">
+      <h2>با صدای شما چه می‌شود؟</h2>
+      <ul>
+        <li>وقتی <bdi dir="ltr"><kbd>Alt</kbd> + <kbd>L</kbd></bdi> می‌زنید، صدای شما برای تبدیل به متن به <b>سرویس تشخیص گفتار مرورگر</b> (در کروم: سرورهای گوگل) فرستاده می‌شود.</li>
+        <li>قبل از کلید (به‌جز کسری از ثانیه، تا هجای اول نیفتد) و بعد از پایان دیکته، صدایی فرستاده نمی‌شود.</li>
+        <li>متن فقط در همان کادری نوشته می‌شود که انتخاب کرده‌اید. آریا وویس سرور ندارد و صدا یا متن شما را ذخیره نمی‌کند.</li>
+        <li>فقط تنظیمات و بلندی میکروفون، روی همین کامپیوتر ذخیره می‌شود.</li>
+      </ul>
+
+      <label class="opt">
+        <input type="checkbox" id="always">
+        <span>میکروفون همیشه آماده باشد
+          <small>شروع کمی سریع‌تر می‌شود، ولی نشان میکروفون در ویندوز همیشه روشن می‌ماند. اگر خاموش باشد، میکروفون فقط هنگام دیکته و یک دقیقه بعد از آن باز است.</small>
+        </span>
+      </label>
+
+      <button id="grant" class="before">موافقم؛ میکروفون را فعال کن</button>
+      <p id="error" role="alert" hidden></p>
+      <button id="revoke" class="plain after">موافقتم را پس می‌گیرم و تایپ صوتی را خاموش می‌کنم</button>
+    </section>
+
+    <section class="after">
+      <h2>کلیدها و فرمان‌های گفتاری</h2>
+      <table>
+        <tr><td>ارسال یا رفتن به خط بعدِ سایت، و پایان دیکته</td><td><kbd>Enter</kbd></td></tr>
+        <tr><td>لغو جمله‌ی نیمه‌کاره</td><td><kbd>Esc</kbd></td></tr>
+        <tr><td>بگویید «نقطه»، «ویرگول»، «نقطه ویرگول»</td><td>.&nbsp; ،&nbsp; ؛</td></tr>
+        <tr><td>بگویید «علامت سوال»، «علامت تعجب»، «دو نقطه»</td><td>؟&nbsp; !&nbsp; :</td></tr>
+        <tr><td>بگویید «پرانتز باز / بسته»، «گیومه باز / بسته»</td><td>( )&nbsp; « »</td></tr>
+        <tr><td>بگویید «خط بعد»</td><td>↵</td></tr>
+      </table>
+    </section>
+  </main>
+  <script src="dictation.js"></script>
+</body>
+</html>

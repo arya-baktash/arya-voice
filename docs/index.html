@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آریا وویس: تایپ صوتی فارسی</title>
+  <meta name="description" content="افزونه‌ی رایگان کروم برای تایپ صوتی فارسی در هر سایتی، با نیم‌فاصله و نشانه‌گذاری گفتاری.">
+  <link rel="icon" href="images/icon128.png">
+  <style>
+    :root { --bg: #f4f3fa; --card: #fff; --line: #dddaeb; --text: #1b1a27; --muted: #5a586d; --link: #5b21b6; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #100f1a; --card: #191827; --line: #2d2b40; --text: #f3f2f8; --muted: #aaa8bd; --link: #b9a5fb; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.9 "Segoe UI", Tahoma, system-ui, sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 56px 20px 40px; }
+    header { display: flex; align-items: center; gap: 18px; }
+    header img { width: 72px; height: 72px; }
+    h1 { margin: 0; font-size: clamp(26px, 6vw, 38px); line-height: 1.4; }
+    h2 { margin: 48px 0 8px; font-size: 22px; }
+    .lead { margin: 18px 0 24px; font-size: 19px; max-width: 34em; }
+    .get { display: inline-block; padding: 12px 28px; border-radius: 12px; background: #5b21b6; color: #fff; font-weight: 700; text-decoration: none; }
+    .get:hover { background: #4c1d95; }
+    .sub { color: var(--muted); font-size: 15px; margin: 10px 0 28px; }
+    .shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+    ol, ul { padding: 0 24px 0 0; margin: 0; } li { margin: 6px 0; }
+    a { color: var(--link); } a:focus-visible { outline: 3px solid #a78bfa; outline-offset: 3px; }
+    code, kbd { direction: ltr; unicode-bidi: isolate; font: 600 14px/1.4 Consolas, monospace; padding: 2px 7px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); }
+    footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><img src="images/icon128.png" alt=""><h1>آریا وویس: تایپ صوتی فارسی</h1></header>
+    <p class="lead">روی کادر متن در هر سایتی کلیک کنید، <kbd>Alt+L</kbd> بزنید و حرف بزنید. متن فارسی همان لحظه نوشته می‌شود؛ با نیم‌فاصله و نشانه‌گذاری گفتاری.</p>
+    <a class="get" href="https://github.com/arya-baktash/arya-voice/releases/latest/download/arya-voice.zip">دانلود رایگان</a>
+    <p class="sub">برای گوگل کروم روی کامپیوتر</p>
+    <img class="shot" src="images/1-dictation.jpg" width="1280" height="800" alt="نوشته شدن متن فارسی در یک کادر هنگام حرف زدن">
+
+    <h2>نصب</h2>
+    <ol>
+      <li>فایل ZIP را در یک پوشه‌ی دائمی باز کنید. بعد از نصب، پوشه را پاک نکنید.</li>
+      <li>در کروم به <code>chrome://extensions</code> بروید و <b>Developer mode</b> را روشن کنید.</li>
+      <li><b>Load unpacked</b> را بزنید و همان پوشه را انتخاب کنید.</li>
+      <li>در صفحه‌ای که باز می‌شود، میکروفون را فعال کنید و همان‌جا امتحان کنید.</li>
+    </ol>
+
+    <h2>نشانه‌گذاری با صدا</h2>
+    <p>بگویید «نقطه»، «ویرگول»، «علامت سوال»، «پرانتز باز»، «گیومه باز» یا «خط بعد». نیم‌فاصله‌ها خودکار درست می‌شوند.</p>
+    <img class="shot" src="images/2-punctuation.jpg" width="1280" height="800" loading="lazy" alt="نمونه‌ی متن با نشانه‌گذاری و نیم‌فاصله‌ی خودکار">
+
+    <h2>حریم خصوصی</h2>
+    <p>صدا فقط هنگام دیکته، برای تبدیل به متن، به سرویس تشخیص گفتار کروم (گوگل) فرستاده می‌شود. آریا وویس سرور ندارد و صدا یا متن شما را ذخیره نمی‌کند.</p>
+
+    <footer>
+      <a href="privacy-policy.html">سیاست حریم خصوصی</a>
+      <a href="https://github.com/arya-baktash/arya-voice/issues">گزارش مشکل</a>
+      <a href="https://github.com/arya-baktash/arya-voice">کد در GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

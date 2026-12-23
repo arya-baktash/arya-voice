@@ -1,0 +1,3 @@
+# internal store package (built files and private notes)
+store/
+.claude/
